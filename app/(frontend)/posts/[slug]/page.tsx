@@ -168,7 +168,7 @@ export default async function PostPage({ params }: Props) {
           ← All posts
         </Link>
         <Link
-          href="https://midnight-code.tech"
+          href="https://midnightcode.io"
           className="font-mono text-sm text-gray-400 hover:text-white transition-colors"
         >
           Midnight Code →

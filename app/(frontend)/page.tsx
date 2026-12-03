@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: "Late Night Code | Web Development Bpnpmlog",
   description:
     "A blog about web development, design, and application building by Midnight Code. Late-night thoughts on Next.js, Sanity, TypeScript, and the developer life.",
-  alternates: { canonical: "https://late-night-code.midnight-code.tech" },
+  alternates: { canonical: "https://latenightcode.midnightcode.io" },
   openGraph: {
     title: "Late Night Code | Web Development Blog",
     description:
       "A blog about web development, design, and application building by Midnight Code. Late-night thoughts on Next.js, Sanity, TypeScript, and the developer life.",
-    url: "https://late-night-code.midnight-code.tech",
+    url: "https://latenightcode.midnightcode.io",
     type: "website",
   },
 }
@@ -40,7 +40,7 @@ export default async function HomePage() {
             All Posts
           </Link>
           <Link
-            href="https://midnight-code.tech"
+            href="https://midnightcode.io"
             className="border border-white/20 hover:bg-white/5 text-white font-bold py-2 px-5 rounded-md transition-colors text-sm"
           >
             Back to Midnight Code

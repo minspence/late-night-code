@@ -2,7 +2,7 @@ This is a blog site for [Late Night Code](https://late-night-code.vercel.app/) b
 
 # Late Night Code
 
-This is a blog site that will be linked to the main site [Midnight Code](https://midnight-code-rho.vercel.app/).
+This is a blog site that will be linked to the main site [Midnight Code](https://midnightcode.io/).
 
 Currently in development and VERY bare.
 

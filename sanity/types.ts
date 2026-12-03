@@ -12,7 +12,30 @@
  * ---------------------------------------------------------------------------------
  */
 
-// Source: schema.json
+export declare const internalGroqTypeReferenceTo: unique symbol;
+
+// Source: sanity/extract.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type AuthorReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "author";
+};
+
+export type CategoryReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "category";
+};
+
 export type Post = {
   _id: string;
   _type: "post";
@@ -22,60 +45,43 @@ export type Post = {
   title?: string;
   slug?: Slug;
   excerpt?: string;
-  body?: Array<{
-    children?: Array<{
-      marks?: Array<string>;
-      text?: string;
-      _type: "span";
-      _key: string;
-    }>;
-    style?: "normal" | "h2" | "h3" | "h4" | "blockquote";
-    listItem?: "bullet" | "number";
-    markDefs?: Array<{
-      href?: string;
-      blank?: boolean;
-      _type: "link";
-      _key: string;
-    }>;
-    level?: number;
-    _type: "block";
-    _key: string;
-  } | {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    caption?: string;
-    _type: "image";
-    _key: string;
-  }>;
-  author?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "author";
-  };
-  category?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "category";
-  };
+  body?: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "normal" | "h2" | "h3" | "h4" | "blockquote";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href?: string;
+          blank?: boolean;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: "image";
+        _key: string;
+      }
+  >;
+  author?: AuthorReference;
+  category?: CategoryReference;
   publishedAt?: string;
   featured?: boolean;
   mainImage?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -130,18 +136,51 @@ export type Author = {
   name?: string;
   slug?: Slug;
   image?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     _type: "image";
   };
   bio?: string;
+};
+
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType?: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
 };
 
 export type SanityImagePaletteSwatch = {
@@ -177,6 +216,7 @@ export type SanityImageMetadata = {
   palette?: SanityImagePalette;
   lqip?: string;
   blurHash?: string;
+  thumbHash?: string;
   hasAlpha?: boolean;
   isOpaque?: boolean;
 };
@@ -240,24 +280,38 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = Post | SanityImageCrop | SanityImageHotspot | Category | Slug | Author | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
-export declare const internalGroqTypeReferenceTo: unique symbol;
+export type AllSanitySchemaTypes =
+  | SanityImageAssetReference
+  | AuthorReference
+  | CategoryReference
+  | Post
+  | SanityImageCrop
+  | SanityImageHotspot
+  | Category
+  | Slug
+  | Author
+  | SanityReleaseMetadata
+  | SystemRelease
+  | SanityImagePaletteSwatch
+  | SanityImagePalette
+  | SanityImageDimensions
+  | SanityImageMetadata
+  | SanityFileAsset
+  | SanityAssetSourceData
+  | SanityImageAsset
+  | Geopoint;
+
 // Source: sanity/lib/queries.ts
 // Variable: FEATURED_POSTS_QUERY
 // Query: *[_type == "post" && featured == true] | order(publishedAt desc)[0...6]{    _id,    title,    slug,    excerpt,    publishedAt,    mainImage,    "category": category->{title, slug},    "author": author->{name}  }
-export type FEATURED_POSTS_QUERYResult = Array<{
+export type FEATURED_POSTS_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
   slug: Slug | null;
   excerpt: string | null;
   publishedAt: string | null;
   mainImage: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -272,21 +326,18 @@ export type FEATURED_POSTS_QUERYResult = Array<{
     name: string | null;
   } | null;
 }>;
+
+// Source: sanity/lib/queries.ts
 // Variable: POSTS_QUERY
 // Query: *[_type == "post"] | order(publishedAt desc){    _id,    title,    slug,    excerpt,    publishedAt,    mainImage,    "category": category->{title, slug},    "author": author->{name}  }
-export type POSTS_QUERYResult = Array<{
+export type POSTS_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
   slug: Slug | null;
   excerpt: string | null;
   publishedAt: string | null;
   mainImage: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -301,21 +352,18 @@ export type POSTS_QUERYResult = Array<{
     name: string | null;
   } | null;
 }>;
+
+// Source: sanity/lib/queries.ts
 // Variable: POSTS_BY_CATEGORY_QUERY
 // Query: *[_type == "post" && category->slug.current == $category] | order(publishedAt desc){    _id,    title,    slug,    excerpt,    publishedAt,    mainImage,    "category": category->{title, slug},    "author": author->{name}  }
-export type POSTS_BY_CATEGORY_QUERYResult = Array<{
+export type POSTS_BY_CATEGORY_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
   slug: Slug | null;
   excerpt: string | null;
   publishedAt: string | null;
   mainImage: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -330,60 +378,76 @@ export type POSTS_BY_CATEGORY_QUERYResult = Array<{
     name: string | null;
   } | null;
 }>;
+
+// Source: sanity/lib/queries.ts
 // Variable: POST_QUERY
-// Query: *[_type == "post" && slug.current == $slug][0]{    _id,    title,    slug,    excerpt,    publishedAt,    mainImage,    body,    "category": category->{title, slug},    "author": author->{name, image, bio},    seo  }
-export type POST_QUERYResult = {
+// Query: *[_type == "post" && slug.current == $slug][0]{    _id,    title,    slug,    excerpt,    publishedAt,    mainImage,    body[]{      ...,      _type == "image" => {        ...,        asset->      }    },    "category": category->{title, slug},    "author": author->{name, image, bio},    seo  }
+export type POST_QUERY_RESULT = {
   _id: string;
   title: string | null;
   slug: Slug | null;
   excerpt: string | null;
   publishedAt: string | null;
   mainImage: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
   } | null;
-  body: Array<{
-    children?: Array<{
-      marks?: Array<string>;
-      text?: string;
-      _type: "span";
-      _key: string;
-    }>;
-    style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
-    listItem?: "bullet" | "number";
-    markDefs?: Array<{
-      href?: string;
-      blank?: boolean;
-      _type: "link";
-      _key: string;
-    }>;
-    level?: number;
-    _type: "block";
-    _key: string;
-  } | {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    caption?: string;
-    _type: "image";
-    _key: string;
-  }> | null;
+  body: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href?: string;
+          blank?: boolean;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset: {
+          _id: string;
+          _type: "sanity.imageAsset";
+          _createdAt: string;
+          _updatedAt: string;
+          _rev: string;
+          originalFilename?: string;
+          label?: string;
+          title?: string;
+          description?: string;
+          altText?: string;
+          sha1hash?: string;
+          extension?: string;
+          mimeType?: string;
+          size?: number;
+          assetId?: string;
+          uploadId?: string;
+          path?: string;
+          url?: string;
+          metadata?: SanityImageMetadata;
+          source?: SanityAssetSourceData;
+        } | null;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: "image";
+        _key: string;
+      }
+  > | null;
   category: {
     title: string | null;
     slug: Slug | null;
@@ -391,12 +455,7 @@ export type POST_QUERYResult = {
   author: {
     name: string | null;
     image: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
+      asset?: SanityImageAssetReference;
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
@@ -409,22 +468,27 @@ export type POST_QUERYResult = {
     metaDescription?: string;
   } | null;
 } | null;
+
+// Source: sanity/lib/queries.ts
 // Variable: ALL_CATEGORIES_QUERY
 // Query: *[_type == "category"] | order(title asc){    _id,    title,    slug  }
-export type ALL_CATEGORIES_QUERYResult = Array<{
+export type ALL_CATEGORIES_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
   slug: Slug | null;
 }>;
 
 // Query TypeMap
-import "@sanity/client";
-declare module "@sanity/client" {
+declare global {
   interface SanityQueries {
-    "\n  *[_type == \"post\" && featured == true] | order(publishedAt desc)[0...6]{\n    _id,\n    title,\n    slug,\n    excerpt,\n    publishedAt,\n    mainImage,\n    \"category\": category->{title, slug},\n    \"author\": author->{name}\n  }\n": FEATURED_POSTS_QUERYResult;
-    "\n  *[_type == \"post\"] | order(publishedAt desc){\n    _id,\n    title,\n    slug,\n    excerpt,\n    publishedAt,\n    mainImage,\n    \"category\": category->{title, slug},\n    \"author\": author->{name}\n  }\n": POSTS_QUERYResult;
-    "\n  *[_type == \"post\" && category->slug.current == $category] | order(publishedAt desc){\n    _id,\n    title,\n    slug,\n    excerpt,\n    publishedAt,\n    mainImage,\n    \"category\": category->{title, slug},\n    \"author\": author->{name}\n  }\n": POSTS_BY_CATEGORY_QUERYResult;
-    "\n  *[_type == \"post\" && slug.current == $slug][0]{\n    _id,\n    title,\n    slug,\n    excerpt,\n    publishedAt,\n    mainImage,\n    body,\n    \"category\": category->{title, slug},\n    \"author\": author->{name, image, bio},\n    seo\n  }\n": POST_QUERYResult;
-    "\n  *[_type == \"category\"] | order(title asc){\n    _id,\n    title,\n    slug\n  }\n": ALL_CATEGORIES_QUERYResult;
+    '\n  *[_type == "post" && featured == true] | order(publishedAt desc)[0...6]{\n    _id,\n    title,\n    slug,\n    excerpt,\n    publishedAt,\n    mainImage,\n    "category": category->{title, slug},\n    "author": author->{name}\n  }\n': FEATURED_POSTS_QUERY_RESULT;
+    '\n  *[_type == "post"] | order(publishedAt desc){\n    _id,\n    title,\n    slug,\n    excerpt,\n    publishedAt,\n    mainImage,\n    "category": category->{title, slug},\n    "author": author->{name}\n  }\n': POSTS_QUERY_RESULT;
+    '\n  *[_type == "post" && category->slug.current == $category] | order(publishedAt desc){\n    _id,\n    title,\n    slug,\n    excerpt,\n    publishedAt,\n    mainImage,\n    "category": category->{title, slug},\n    "author": author->{name}\n  }\n': POSTS_BY_CATEGORY_QUERY_RESULT;
+    '\n  *[_type == "post" && slug.current == $slug][0]{\n    _id,\n    title,\n    slug,\n    excerpt,\n    publishedAt,\n    mainImage,\n    body[]{\n      ...,\n      _type == "image" => {\n        ...,\n        asset->\n      }\n    },\n    "category": category->{title, slug},\n    "author": author->{name, image, bio},\n    seo\n  }\n': POST_QUERY_RESULT;
+    '\n  *[_type == "category"] | order(title asc){\n    _id,\n    title,\n    slug\n  }\n': ALL_CATEGORIES_QUERY_RESULT;
   }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
 }

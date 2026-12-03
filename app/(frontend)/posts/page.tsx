@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: "All Posts | Late Night Code",
   description:
     "Browse all articles on web development, design, application development, and the developer lifestyle from Late Night Code.",
-  alternates: { canonical: "https://late-night-code.midnight-code.tech/posts" },
+  alternates: { canonical: "https://latenightcode.midnightcode.io/posts" },
   openGraph: {
     title: "All Posts | Late Night Code",
     description:
       "Browse all articles on web development, design, application development, and the developer lifestyle from Late Night Code.",
-    url: "https://late-night-code.midnight-code.tech/posts",
+    url: "https://latenightcode.midnightcode.io/posts",
     type: "website",
   },
 }

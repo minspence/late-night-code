@@ -1,7 +1,14 @@
 allowBuilds:
-  esbuild: set this to true or false
-  sharp: set this to true or false
-  unrs-resolver: set this to true or false
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+  esbuild: true
+  sharp: true
+  unrs-resolver: false
+minimumReleaseAgeExclude:
+  - '@sanity/access-ui@6.27.0'
+  - '@sanity/diff@6.27.0'
+  - '@sanity/mutator@6.27.0'
+  - '@sanity/schema@6.27.0'
+  - '@sanity/types@6.27.0'
+  - '@sanity/util@6.27.0'
+  - '@sanity/validation@6.27.0'
+  - '@sanity/vision@6.27.0'
+  - sanity@6.27.0

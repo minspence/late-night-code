@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const navLinks = [
-  { name: "Home", href: "https://midnight-code.tech/" },
-  { name: "Projects", href: "https://midnight-code.tech/projects" },
-  { name: "Blog", href: "https://late-night-code.midnight-code.tech/" },
-  { name: "About", href: "https://midnight-code.tech/minuit-spence" },
-  { name: "Contact", href: "https://midnight-code.tech/contact" },
+  { name: "Home", href: "https://midnightcode.io/" },
+  { name: "Projects", href: "https://midnightcode.io/projects" },
+  { name: "Blog", href: "https://latenightcode.midnightcode.io/" },
+  { name: "About", href: "https://midnightcode.io/minuit-spence" },
+  { name: "Contact", href: "https://midnightcode.io/contact" },
 ];
 
 const classNames = (
